@@ -21,6 +21,18 @@ inputs:
     description: Base URL for the GitHub Change Risk API.
     required: false
     default: https://76.13.79.47.nip.io
+  comment:
+    description: Post the aggregate report as a pull request comment when true.
+    required: false
+    default: "false"
+  github-token:
+    description: GitHub token with pull-requests write permission when commenting.
+    required: false
+    default: ""
+  pull-request-number:
+    description: Pull request number to comment on when comment is true.
+    required: false
+    default: ""
 
 outputs:
   risk-score:
@@ -44,6 +56,9 @@ runs:
         BASE: ${{ inputs.base }}
         HEAD: ${{ inputs.head }}
         PAYMENT_TX: ${{ inputs.payment-tx }}
+        COMMENT: ${{ inputs.comment }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        PULL_REQUEST_NUMBER: ${{ inputs.pull-request-number }}
       run: |
         set -euo pipefail
         endpoint="$API_URL/v1/github-risk-delta"
@@ -71,3 +86,11 @@ runs:
           jq '{comparison, risk}' <<<"$report"
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
+        if [ "$COMMENT" = "true" ]; then
+          if [ -z "$GH_TOKEN" ] || [ -z "$PULL_REQUEST_NUMBER" ]; then
+            echo "github-token and pull-request-number are required when comment is true" >&2
+            exit 1
+          fi
+          comment_body="$(printf '## GitHub Change Risk\n\n- Score: **%s / 100**\n- Level: **%s**\n\n```json\n%s\n```' "$score" "$level" "$(jq -c '{comparison, risk}' <<<"$report")")"
+          gh api --method POST "repos/$REPOSITORY/issues/$PULL_REQUEST_NUMBER/comments" -f body="$comment_body" >/dev/null
+        fi
