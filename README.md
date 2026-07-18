@@ -36,7 +36,7 @@ Commenting is opt-in. The action fails rather than posting if the token or pull 
 
 ## Per-file report
 
-The default report is free. To request the per-file report, send at least `0.01` native USDC on Base to `0x5157E1783c81DA37DAa8Bb490c68b30aB0e9D3A7`, wait for confirmation, then provide its transaction hash:
+The default report is free. To request the per-file report, send at least `0.01` native USDC or `0.00001` native ETH on Base to `0x5157E1783c81DA37DAa8Bb490c68b30aB0e9D3A7`, wait for confirmation, then provide its transaction hash:
 
 ```yaml
 - uses: orangevakaris/github-change-risk@v1
@@ -44,23 +44,23 @@ The default report is free. To request the per-file report, send at least `0.01`
     repository: owner/repository
     base: main
     head: feature-branch
-    payment-tx: ${{ secrets.BASE_USDC_PAYMENT_TX }}
+    payment-tx: ${{ secrets.BASE_PAYMENT_TX }}
 ```
 
 This Action only supports public repositories. The API service is at <https://76.13.79.47.nip.io> and its OpenAPI contract is available at <https://76.13.79.47.nip.io/openapi.json>.
 
 ## Inputs
 
-| Input                 | Required             | Description                                                    |
-| --------------------- | -------------------- | -------------------------------------------------------------- |
-| `repository`          | Yes                  | Public repository in `owner/repository` form.                  |
-| `base`                | Yes                  | Base commit SHA or ref.                                        |
-| `head`                | Yes                  | Head commit SHA or ref.                                        |
-| `payment-tx`          | No                   | Confirmed Base USDC payment transaction for a per-file report. |
-| `api-url`             | No                   | API base URL, useful for testing.                              |
-| `comment`             | No                   | Set to `true` to post the aggregate report on a pull request.  |
-| `github-token`        | Only when commenting | Built-in GitHub token with `pull-requests: write`.             |
-| `pull-request-number` | Only when commenting | Pull request to receive the aggregate report.                  |
+| Input                 | Required             | Description                                                           |
+| --------------------- | -------------------- | --------------------------------------------------------------------- |
+| `repository`          | Yes                  | Public repository in `owner/repository` form.                         |
+| `base`                | Yes                  | Base commit SHA or ref.                                               |
+| `head`                | Yes                  | Head commit SHA or ref.                                               |
+| `payment-tx`          | No                   | Confirmed Base USDC or ETH payment transaction for a per-file report. |
+| `api-url`             | No                   | API base URL, useful for testing.                                     |
+| `comment`             | No                   | Set to `true` to post the aggregate report on a pull request.         |
+| `github-token`        | Only when commenting | Built-in GitHub token with `pull-requests: write`.                    |
+| `pull-request-number` | Only when commenting | Pull request to receive the aggregate report.                         |
 
 ## License
 
