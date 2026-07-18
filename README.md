@@ -2,13 +2,28 @@
 
 A GitHub Action that returns deterministic risk signals for a public compare range without executing repository code or requiring an API token. It is designed as a quick review aid, not a security audit.
 
+Create `.github/workflows/change-risk.yml` with this complete workflow to add the free report to every pull request:
+
 ```yaml
-- uses: orangevakaris/github-change-risk@v1
-  id: change-risk
-  with:
-    repository: ${{ github.repository }}
-    base: ${{ github.event.pull_request.base.sha }}
-    head: ${{ github.event.pull_request.head.sha }}
+name: Change risk
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  change-risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: orangevakaris/github-change-risk@v1
+        id: change-risk
+        with:
+          repository: ${{ github.repository }}
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}
 ```
 
 The Action writes `risk-score`, `risk-level`, a compact JSON `report`, and a prefilled `checkout-url` to its outputs. Free runs also include that checkout link and the live per-file-report payment requirements in the workflow summary; paid runs do not repeat those links.
