@@ -1,6 +1,6 @@
 # GitHub Change Risk
 
-A GitHub Action that returns deterministic risk signals for a public compare range. It is designed as a quick review aid, not a security audit.
+A GitHub Action that returns deterministic risk signals for a public compare range without executing repository code or requiring an API token. It is designed as a quick review aid, not a security audit.
 
 ```yaml
 - uses: orangevakaris/github-change-risk@v1
