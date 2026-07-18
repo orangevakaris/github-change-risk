@@ -1,0 +1,23 @@
+name: Test Action
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: risk
+        uses: ./
+        with:
+          repository: octocat/Hello-World
+          base: master
+          head: master
+      - env:
+          SCORE: ${{ steps.risk.outputs.risk-score }}
+          LEVEL: ${{ steps.risk.outputs.risk-level }}
+        run: |
+          test "$SCORE" = "0"
+          test "$LEVEL" = "low"
