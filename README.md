@@ -75,7 +75,7 @@ The default report is free. To request the per-file report, send at least `0.01`
     payment-tx: ${{ secrets.BASE_PAYMENT_TX }}
 ```
 
-This Action only supports public repositories. The API service is at <https://76.13.79.47.nip.io> and its OpenAPI contract is available at <https://76.13.79.47.nip.io/openapi.json>.
+This Action only supports public repositories. The API service is at <https://76.13.79.47.sslip.io> and its OpenAPI contract is available at <https://76.13.79.47.sslip.io/openapi.json>.
 
 ## Inputs
 

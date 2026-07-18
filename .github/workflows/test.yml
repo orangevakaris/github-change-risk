@@ -22,7 +22,7 @@ jobs:
         run: |
           test "$SCORE" = "0"
           test "$LEVEL" = "low"
-          test "$CHECKOUT_URL" = "https://76.13.79.47.nip.io/?repo=octocat%2FHello-World&base=master&head=master"
+          test "$CHECKOUT_URL" = "https://76.13.79.47.sslip.io/?repo=octocat%2FHello-World&base=master&head=master"
       - id: gate
         continue-on-error: true
         uses: ./
