@@ -14,7 +14,7 @@ inputs:
     description: Head commit SHA or ref.
     required: true
   payment-tx:
-    description: Optional confirmed Base-USDC transaction hash for a per-file report.
+    description: Optional confirmed Base USDC or ETH transaction hash for a per-file report.
     required: false
     default: ""
   api-url:
@@ -44,6 +44,10 @@ outputs:
   report:
     description: Compact JSON report.
     value: ${{ steps.risk.outputs.report }}
+
+branding:
+  icon: shield
+  color: orange
 
 runs:
   using: composite
