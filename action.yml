@@ -44,6 +44,9 @@ outputs:
   report:
     description: Compact JSON report.
     value: ${{ steps.risk.outputs.report }}
+  checkout-url:
+    description: Prefilled landing-page URL for the selected public comparison.
+    value: ${{ steps.risk.outputs.checkout-url }}
 
 branding:
   icon: shield
@@ -76,10 +79,13 @@ runs:
         level="$(jq -er '.risk.level' <<<"$report")"
         compact="$(jq -c . <<<"$report")"
         pricing_url="${API_URL%/}/pricing"
+        checkout_query="$(jq -rn --arg repo "$REPOSITORY" --arg base "$BASE" --arg head "$HEAD" '$ARGS.named | to_entries | map(.key + "=" + (.value | @uri)) | join("&")')"
+        checkout_url="${API_URL%/}/?$checkout_query"
         {
           echo "risk-score=$score"
           echo "risk-level=$level"
           echo "report=$compact"
+          echo "checkout-url=$checkout_url"
         } >> "$GITHUB_OUTPUT"
         {
           echo "## GitHub Change Risk"
@@ -92,7 +98,8 @@ runs:
           echo '```'
           if [ -z "$PAYMENT_TX" ]; then
             echo
-            echo "Need the per-file report? [Unlock it for 0.01 USDC or 0.00001 ETH on Base]($pricing_url)"
+            echo "Need the per-file report? [Open the prefilled Base payment flow]($checkout_url) (0.01 USDC or 0.00001 ETH)."
+            echo "[Payment requirements]($pricing_url)"
           fi
         } >> "$GITHUB_STEP_SUMMARY"
         if [ "$COMMENT" = "true" ]; then
