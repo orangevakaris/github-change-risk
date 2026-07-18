@@ -11,7 +11,7 @@ A GitHub Action that returns deterministic risk signals for a public compare ran
     head: ${{ github.event.pull_request.head.sha }}
 ```
 
-The Action writes `risk-score`, `risk-level`, and a compact JSON `report` to its outputs and includes a readable workflow summary.
+The Action writes `risk-score`, `risk-level`, and a compact JSON `report` to its outputs and includes a readable workflow summary. Free runs also include a link to the live per-file-report payment requirements; paid runs do not repeat that link.
 
 ## Pull request comment
 

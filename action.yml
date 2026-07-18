@@ -75,6 +75,7 @@ runs:
         score="$(jq -er '.risk.score' <<<"$report")"
         level="$(jq -er '.risk.level' <<<"$report")"
         compact="$(jq -c . <<<"$report")"
+        pricing_url="${API_URL%/}/pricing"
         {
           echo "risk-score=$score"
           echo "risk-level=$level"
@@ -89,6 +90,10 @@ runs:
           echo '```json'
           jq '{comparison, risk}' <<<"$report"
           echo '```'
+          if [ -z "$PAYMENT_TX" ]; then
+            echo
+            echo "Need the per-file report? [Unlock it for 0.01 USDC or 0.00001 ETH on Base]($pricing_url)"
+          fi
         } >> "$GITHUB_STEP_SUMMARY"
         if [ "$COMMENT" = "true" ]; then
           if [ -z "$GH_TOKEN" ] || [ -z "$PULL_REQUEST_NUMBER" ]; then
